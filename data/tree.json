@@ -52,11 +52,13 @@
                 },
                 "url": "https://en.wikipedia.org/wiki/Harry_Irving_(chemist)"
               }
-            ]
+            ],
+            "academictree": 972414
           }
         ],
         "photo": "images/tree/dasilva.jpg",
-        "phd": true
+        "phd": true,
+        "academictree": 972413
       },
       {
         "name": "Laurent Remusat",
@@ -125,7 +127,8 @@
                 },
                 "url": "https://en.wikipedia.org/wiki/Samuel_Epstein"
               }
-            ]
+            ],
+            "academictree": 981887
           },
           {
             "name": "Sylvie Derenne",
@@ -150,10 +153,12 @@
                   "name": "Université Pierre et Marie Curie, Paris"
                 }
               }
-            ]
+            ],
+            "academictree": 981888
           }
         ],
-        "phd": true
+        "phd": true,
+        "academictree": 972412
       },
       {
         "name": "Jason P. Dworkin",
@@ -203,7 +208,8 @@
                     "institution": {
                       "name": "University of California, Berkeley",
                       "url": "https://chemistry.berkeley.edu/"
-                    }
+                    },
+                    "academictree": 78460
                   },
                   {
                     "name": "William Zev Hassid",
@@ -215,11 +221,13 @@
                     "institution": {
                       "name": "University of California, Berkeley",
                       "url": "https://chemistry.berkeley.edu/"
-                    }
+                    },
+                    "academictree": 78501
                   }
                 ]
               }
-            ]
+            ],
+            "academictree": 83722
           },
           {
             "name": "Stanley Lloyd Miller",
@@ -259,7 +267,8 @@
                     "institution": {
                       "name": "University of California, Berkeley",
                       "url": "https://chemistry.berkeley.edu/"
-                    }
+                    },
+                    "academictree": 49964
                   },
                   {
                     "name": "Niels Bohr",
@@ -273,11 +282,14 @@
                     "institution": {
                       "name": "University of Copenhagen",
                       "url": "https://www.ku.dk/english"
-                    }
+                    },
+                    "academictree": 1943
                   }
-                ]
+                ],
+                "academictree": 27672
               }
-            ]
+            ],
+            "academictree": 57084
           },
           {
             "name": "Louis J. Allamandola",
@@ -319,9 +331,11 @@
                       "author": "unknown",
                       "license": "Public domain",
                       "source": "https://commons.wikimedia.org/wiki/File:Kennethpitzer.jpg"
-                    }
+                    },
+                    "academictree": 24642
                   }
-                ]
+                ],
+                "academictree": 2803
               },
               {
                 "name": "Joseph W. Nibler",
@@ -345,9 +359,11 @@
                     "institution": {
                       "name": "University of California, Berkeley",
                       "url": "https://chemistry.berkeley.edu/"
-                    }
+                    },
+                    "academictree": 2803
                   }
-                ]
+                ],
+                "academictree": 53461
               },
               {
                 "name": "Jerome Mayo Greenberg",
@@ -370,7 +386,8 @@
                     "institution": {
                       "name": "Rockefeller University",
                       "url": "https://www.rockefeller.edu/"
-                    }
+                    },
+                    "academictree": 691201
                   }
                 ],
                 "photo": "images/tree/jerome-mayo-greenberg.jpg",
@@ -378,7 +395,8 @@
                   "author": "Holvast, Jan (Primaire vervaardiger)",
                   "license": "CC0",
                   "source": "https://commons.wikimedia.org/wiki/File:Zonder_titel,_Objectnr_PV_PV51135.1.jpg"
-                }
+                },
+                "academictree": 691202
               }
             ],
             "photo": "images/tree/louis-j-allamandola.jpg",
@@ -386,7 +404,8 @@
               "author": "Alex P. Kok",
               "license": "CC BY-SA 4.0",
               "source": "https://commons.wikimedia.org/wiki/File:Lou_Allamandola_-_Leiden_University_-_1980s.jpg"
-            }
+            },
+            "academictree": 53444
           },
           {
             "name": "Scott A. Sandford",
@@ -421,9 +440,11 @@
                     "institution": {
                       "name": "Purdue University",
                       "url": "https://www.purdue.edu/"
-                    }
+                    },
+                    "academictree": 83793
                   }
-                ]
+                ],
+                "academictree": 83794
               },
               {
                 "name": "Louis J. Allamandola",
@@ -485,13 +506,16 @@
                   "author": "Alex P. Kok",
                   "license": "CC BY-SA 4.0",
                   "source": "https://commons.wikimedia.org/wiki/File:Lou_Allamandola_-_Leiden_University_-_1980s.jpg"
-                }
+                },
+                "academictree": 53444
               }
-            ]
+            ],
+            "academictree": 83757
           }
         ],
         "photo": "images/tree/dworkin.jpg",
-        "phd": true
+        "phd": true,
+        "academictree": 83266
       },
       {
         "name": "Paulo J. S. Almeida",
