@@ -208,12 +208,12 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 
 .hero-intro p{margin:0 0 18px;max-width:none;color:#d6deea;text-wrap:pretty}
 
-/* research areas read as keywords, not as buttons */
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
+.hero-tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:0}
 .hero-tags span{
-  font-size:.86rem;font-weight:600;color:var(--muted);
-  border:1px solid rgba(125,211,252,.25);
-  padding:5px 12px;border-radius:var(--radius-pill);
+  text-align:center;
+  font-size:.92rem;font-weight:600;color:var(--accent);
+  background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.22);
+  padding:9px 18px;border-radius:var(--radius-pill);
 }
 
 /* ================= SOCIAL LINKS ================= */
