@@ -29,7 +29,7 @@
     return LABELS[id] || (id ? id.charAt(0).toUpperCase() + id.slice(1) : "Section");
   };
 
-  const lang = () => { const l = document.documentElement.getAttribute("lang"); return (l === "pt" || l === "fr" || l === "ja") ? l : "en"; };
+  const lang = SiteRender.lang;
   // Interface text of the search palette in the four site languages
   const UI = {
     hint: { en: "Search the site, or ask a science question, e.g. “what is asteroid gardening?”",

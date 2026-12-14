@@ -16,9 +16,9 @@ if (stage && !stage.__wired) {
   const dateEl = document.getElementById("msDate"), playBtn = document.getElementById("msPlay");
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lang = () => { const l = root.getAttribute("lang"); return ["pt", "fr", "ja"].includes(l) ? l : "en"; };
+  const lang = SiteRender.lang;
   const tx = v => (v && typeof v === "object" ? (v[lang()] || v.en) : v) || "";
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = SiteRender.escStrict;
   const NAMES = { Mercury: { fr: "Mercure", ja: "水星" }, Venus: { fr: "Vénus", ja: "金星" }, Earth: { fr: "Terre", ja: "地球" }, Mars: { fr: "Mars", ja: "火星" }, Jupiter: { fr: "Jupiter", ja: "木星" }, Sun: { pt: "Sol", fr: "Soleil", ja: "太陽" } };
   const pname = n => (n.en && NAMES[n.en] && NAMES[n.en][lang()]) || tx(n);
   const L = {

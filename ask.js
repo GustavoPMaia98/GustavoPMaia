@@ -16,7 +16,7 @@
 const root = document.documentElement;
 if (!window.__askChat) {
   window.__askChat = true;
-  const lang = () => { const l = root.getAttribute("lang"); return ["pt", "fr", "ja"].includes(l) ? l : "en"; };
+  const lang = SiteRender.lang;
   const T = {
     title: { en: "Ask my research", pt: "Pergunte à minha investigação", fr: "Interrogez mes recherches", ja: "研究に質問する" },
     sub: { en: "Search the site or ask about my research", pt: "Pesquise no site ou pergunte sobre a minha investigação",
@@ -52,7 +52,7 @@ if (!window.__askChat) {
       awards: { en: "Award", pt: "Prémio", fr: "Prix", ja: "受賞" }, blog: { en: "Blog", pt: "Blog", fr: "Blog", ja: "ブログ" } }
   };
   const t = k => { const v = T[k]; return v[lang()] || v.en; };
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = SiteRender.escStrict;
   const icon = (d, w = 18) => '<svg viewBox="0 0 24 24" width="' + w + '" height="' + w + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
   const I = {
     chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',

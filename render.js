@@ -291,6 +291,11 @@
   // every section sits below the first screen: its pictures load as they come near
   const lazyImages = html => String(html).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
 
+  // shared by hub.js, ask.js, missions3d.js and search.js: escape every special character
+  // (unlike esc() above, which keeps entities already written in the data), and the page language
+  const escStrict = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lang = () => { const l = document.documentElement.getAttribute("lang"); return (l === "pt" || l === "fr" || l === "ja") ? l : "en"; };
+
   window.SiteRender = { fill: fill, news: news, tree: tree, timeline: timeline, blog: blog, timelines: Object.keys(TIMELINES),
-                        esc: esc, rich: rich, safeUrl: safeUrl, lazyImages: lazyImages };
+                        esc: esc, escStrict: escStrict, lang: lang, rich: rich, safeUrl: safeUrl, lazyImages: lazyImages };
 })();

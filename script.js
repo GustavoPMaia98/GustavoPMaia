@@ -1560,25 +1560,9 @@
     applyLang();
   }
 
-  // Theme
-  // The site has a single (dark) theme; this only clears a light choice saved before.
+  // Theme: the site has a single (dark) theme; this only clears a light choice saved before.
   function setupThemeToggle() {
     try { localStorage.removeItem("theme"); } catch (e) {}
-    const btn = document.getElementById("themeToggle");
-    if (!btn || btn.__wired) return;
-    btn.__wired = true;
-    const setIcon = () => {
-      const dark = document.documentElement.getAttribute("data-theme") !== "light";
-      btn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
-      if (window.lucide) try { lucide.createIcons(); } catch(e){}
-    };
-    setIcon();
-    btn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch(e){}
-      setIcon();
-    });
   }
 
   // Scroll progress
