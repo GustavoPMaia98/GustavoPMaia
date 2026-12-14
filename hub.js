@@ -15,9 +15,9 @@
    ===================================================================== */
 (function () {
   "use strict";
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = SiteRender.escStrict;
   const strip = s => String(s || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-  const lang = () => { const l = document.documentElement.getAttribute("lang"); return ["pt", "fr", "ja"].includes(l) ? l : "en"; };
+  const lang = SiteRender.lang;
   const tr = (v) => { if (!v || typeof v !== "object") return v || ""; const l = lang(); if (v[l]) return v[l];
     if ((l === "fr" || l === "ja") && window.TR && TR[l] && TR[l][v.en]) return TR[l][v.en]; return v.en || ""; };
   const T = {

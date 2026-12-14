@@ -3,7 +3,7 @@
      from the right (cross-page View Transitions where the browser has them); going
      back slides the other way.
    - The blog page continues the sky where the website left it (scenes3d.js, SiteSpace.keep).
-   The slide itself is in ui-extra.css. */
+   The slide itself is in style.css. */
 (function () {
   "use strict";
   const isBlog = u => /\/blog\.html$/.test(new URL(u, location.href).pathname);
