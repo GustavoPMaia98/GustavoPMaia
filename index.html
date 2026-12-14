@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Security: only this site, GoatCounter and Google Fonts may run code or load styles here.
        After editing an inline script, run: python tools/check_site.py --fix -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://gc.zgo.at 'sha256-bykpB+8QnMAdVQs0RM32FMN7DJGvKxIawSSKrkIgIJM=' 'sha256-KiAlX6lZZ1hoKsJ2uxtIXEAneyLIPuVKhktDJxm7Fao='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://gustavopmaia.goatcounter.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://gc.zgo.at 'sha256-bykpB+8QnMAdVQs0RM32FMN7DJGvKxIawSSKrkIgIJM=' 'sha256-pVCu/A4qWsr6gwSnqG7XgpUv2mQMJvT7rvknLN476AQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://gustavopmaia.goatcounter.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ============ PRIMARY / SEO ============ -->
@@ -396,8 +396,7 @@
       const data = {}; dataNames.forEach((n, i) => { data[n] = datasets[i]; });
       let html = results.join('');
       if (window.SiteRender) html = SiteRender.fill(html, data);
-      // every section is below the first screen: their pictures load as they come near
-      html = html.replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
+      if (window.SiteRender && SiteRender.lazyImages) html = SiteRender.lazyImages(html);
       c.insertAdjacentHTML('beforeend', html);
       if (window.Hub) Hub.render(data);
       if (window.SiteApp && SiteApp.init) SiteApp.init();
