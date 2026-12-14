@@ -213,9 +213,19 @@
       "<li><b>" + esc(fromEl(c.querySelector(".hl-title")).replace(/([^.?!？。])$/, "$1.")) + "</b> " +
       esc(fromEl(c.querySelector(".hl-text"))) + "</li>").join("") + "</ul>" : "";
   }
+  // the programme each supervisor guided (data/tree.json "programmes") and when
+  const PROG = {
+    en: { phd: "PhD", msc: "MSc", bsc: "BSc", prof: "Professional course", now: "present" },
+    pt: { phd: "Doutoramento", msc: "Mestrado", bsc: "Licenciatura", prof: "Curso profissional", now: "presente" },
+    fr: { phd: "Doctorat", msc: "Master", bsc: "Licence", prof: "Formation professionnelle", now: "aujourd’hui" },
+    ja: { phd: "博士課程", msc: "修士課程", bsc: "学士課程", prof: "専門課程", now: "現在" }
+  }[lang];
+  const programmes = m => (m.programmes || []).filter(p => PROG[p.level])
+    .map(p => PROG[p.level] + " (" + p.from + "–" + (p.to || PROG.now) + ")").join(", ");
   function supervisors(tree) {
     const ms = ((tree && tree.root && tree.root.mentors) || []).filter(m => !m.hidden);
     return ms.length ? '<ul class="cv-list">' + ms.map(m => "<li><b>" + esc(m.name) + "</b> · " +
+      (programmes(m) ? "<b>" + esc(programmes(m)) + "</b> · " : "") +
       esc([pick(m.role), m.institution ? tr(m.institution.name) : ""].filter(Boolean).join(" · ")) + "</li>").join("") + "</ul>" : "";
   }
   function awards(doc) {
