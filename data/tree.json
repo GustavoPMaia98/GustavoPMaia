@@ -58,7 +58,18 @@
         ],
         "photo": "images/tree/dasilva.jpg",
         "phd": true,
-        "academictree": 972413
+        "academictree": 972413,
+        "programmes": [
+          {
+            "level": "phd",
+            "from": 2023
+          },
+          {
+            "level": "msc",
+            "from": 2020,
+            "to": 2022
+          }
+        ]
       },
       {
         "name": "Laurent Remusat",
@@ -158,7 +169,13 @@
           }
         ],
         "phd": true,
-        "academictree": 972412
+        "academictree": 972412,
+        "programmes": [
+          {
+            "level": "phd",
+            "from": 2023
+          }
+        ]
       },
       {
         "name": "Jason P. Dworkin",
@@ -515,7 +532,13 @@
         ],
         "photo": "images/tree/dworkin.jpg",
         "phd": true,
-        "academictree": 83266
+        "academictree": 83266,
+        "programmes": [
+          {
+            "level": "phd",
+            "from": 2023
+          }
+        ]
       },
       {
         "name": "Paulo J. S. Almeida",
@@ -528,7 +551,14 @@
           "name": "Universidade da Beira Interior",
           "url": "https://www.ubi.pt/"
         },
-        "photo": "images/tree/almeida.jpg"
+        "photo": "images/tree/almeida.jpg",
+        "programmes": [
+          {
+            "level": "bsc",
+            "from": 2017,
+            "to": 2020
+          }
+        ]
       },
       {
         "name": "João Serrano",
@@ -539,7 +569,14 @@
         "institution": {
           "name": "Universidade da Beira Interior",
           "url": "https://www.ubi.pt/"
-        }
+        },
+        "programmes": [
+          {
+            "level": "bsc",
+            "from": 2017,
+            "to": 2020
+          }
+        ]
       },
       {
         "name": "Eng. Carlos Amorim",
@@ -549,7 +586,14 @@
         },
         "institution": {
           "name": "Escola Profissional de Espinho"
-        }
+        },
+        "programmes": [
+          {
+            "level": "prof",
+            "from": 2013,
+            "to": 2016
+          }
+        ]
       }
     ],
     "academictree": 972410
