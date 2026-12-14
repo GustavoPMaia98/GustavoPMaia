@@ -528,6 +528,9 @@ html[data-theme="light"] .hl-modal-backdrop{ background:rgba(15,23,42,.45); }
   /* hero: one card instead of a card inside a padded frame */
   .hero{ padding:0; background:none; }
   .hero-card{ padding:20px 16px; }
+  /* research areas as wrapping chips, not four full-width bars */
+  .hero-tags{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .hero-tags span{ padding:7px 14px; font-size:.86rem; }
   /* affiliations: three logos side by side with their names underneath */
   .affiliations{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
   .affiliations a{ flex-direction:column; padding:12px 4px; gap:8px; }
