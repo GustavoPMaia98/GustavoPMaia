@@ -288,6 +288,9 @@
     return html;
   }
 
+  // every section sits below the first screen: its pictures load as they come near
+  const lazyImages = html => String(html).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
+
   window.SiteRender = { fill: fill, news: news, tree: tree, timeline: timeline, blog: blog, timelines: Object.keys(TIMELINES),
-                        esc: esc, rich: rich, safeUrl: safeUrl };
+                        esc: esc, rich: rich, safeUrl: safeUrl, lazyImages: lazyImages };
 })();

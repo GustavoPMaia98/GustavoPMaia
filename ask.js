@@ -157,7 +157,7 @@ if (!window.__askChat) {
     idx._avg = idx.passages.reduce((s, p) => s + p._len, 0) / Math.max(1, idx.passages.length);
     return idx;
   }));
-  loadIndex().catch(() => { idxP = null; });
+  // (the index, about 100 KB, is fetched when the chat is first opened: see warm())
 
   const STOP = new Set(("the a an of to in on for and or is are was were be been do does did what which who whom how why when where with from by at as it its this that these those your you my me i about tell can could "
     + "o a os as um uma de do da dos das em no na nos nas por para com que qual quais quem como porque onde quando é são foi sobre seu sua meu minha "

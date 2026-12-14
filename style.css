@@ -208,12 +208,12 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 
 .hero-intro p{margin:0 0 18px;max-width:none;color:#d6deea;text-wrap:pretty}
 
-.hero-tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:0}
+/* research areas read as keywords, not as buttons */
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
 .hero-tags span{
-  text-align:center;
-  font-size:.92rem;font-weight:600;color:var(--accent);
-  background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.22);
-  padding:9px 18px;border-radius:var(--radius-pill);
+  font-size:.86rem;font-weight:600;color:var(--muted);
+  border:1px solid rgba(125,211,252,.25);
+  padding:5px 12px;border-radius:var(--radius-pill);
 }
 
 /* ================= SOCIAL LINKS ================= */
@@ -390,12 +390,13 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .btn:hover{filter:brightness(1.06);text-decoration:none}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
-.btn--cv{
-  background:#fff; color:#1f2937; font-weight:700;
+/* the CV is the one primary action of the hero */
+.btn--cv, .social-links a.btn--cv{
+  background:linear-gradient(120deg,var(--accent),var(--accent-strong)); color:var(--on-accent); font-weight:800;
   padding:9px 18px 9px 14px;
 }
 .btn--cv .cv-mark{ display:block; flex:0 0 auto; }
-.btn--cv:hover{ background:#fff; }
+.btn--cv:hover, .social-links a.btn--cv:hover{ background:linear-gradient(120deg,var(--accent),var(--accent-strong)); filter:brightness(1.06); }
 
 /* ================= FOOTER ================= */
 .footer{
@@ -411,19 +412,6 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .footer-social a:hover{color:var(--accent)}
 .footer-copy{color:var(--muted);font-size:.86rem;margin:0}
 
-/* ================= SCROLL-TO-TOP BUTTON ================= */
-.scroll-top-btn{
-  position:fixed;right:24px;bottom:24px;z-index:60;
-  display:inline-flex;align-items:center;gap:8px;
-  padding:12px 18px;border:none;border-radius:var(--radius-pill);
-  font-family:var(--font-body);font-weight:700;font-size:.95rem;color:var(--on-accent);
-  background:linear-gradient(90deg,var(--accent),var(--accent-strong));
-  box-shadow:var(--shadow);cursor:pointer;
-  opacity:0;transform:translateY(20px);pointer-events:none;
-  transition:opacity .35s ease, transform .35s ease, filter .2s ease;
-}
-.scroll-top-btn.show{opacity:1;transform:translateY(0);pointer-events:auto}
-.scroll-top-btn:hover{filter:brightness(1.06);text-decoration:none}
 
 /* ================= REVEAL ================= */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity var(--dur-slow) ease, transform var(--dur-slow) ease}
@@ -457,7 +445,7 @@ a:focus-visible,button:focus-visible,.timeline-card[role="button"]:focus-visible
   .hero{padding:14px;margin-bottom:32px}
   .hero-card{align-items:center;text-align:center;padding:22px 18px;gap:18px}
   .hero-top{flex-direction:column;align-items:center;gap:18px}
-  .avatar-wrapper{width:min(220px,60vw);margin-inline:auto}
+  .avatar-wrapper{width:min(150px,42vw);margin-inline:auto}   /* the name and status stay in the first screen */
   .avatar-img{flex:none;height:auto;aspect-ratio:23/24;min-height:0}
   .hero-name-row{flex-direction:column;align-items:center;justify-content:center}
   .hero-intro{display:flex;flex-direction:column;align-items:center}
@@ -496,7 +484,6 @@ a:focus-visible,button:focus-visible,.timeline-card[role="button"]:focus-visible
   .equip-grid{grid-template-columns:1fr}
   .expand-gallery{grid-template-columns:1fr}
   .footer-inner{flex-direction:column;align-items:flex-start}
-  .scroll-top-btn{right:14px;bottom:14px;padding:10px 14px;font-size:.88rem}
   .timeline-header{gap:10px}
   .timeline-header img{width:40px;height:40px}
 }
@@ -506,7 +493,6 @@ a:focus-visible,button:focus-visible,.timeline-card[role="button"]:focus-visible
   html{scroll-behavior:auto}
   .timeline-item,.reveal{opacity:1;transform:none;transition:none}
   .timeline-card{animation:none}
-  .scroll-top-btn{transition:none}
   .timeline-expand{transition:max-height .01s linear, padding .01s linear}
 }
 
@@ -581,44 +567,29 @@ a:focus-visible,button:focus-visible,.timeline-card[role="button"]:focus-visible
 }
 
 /* ================================================================
-   SCROLL-TO-TOP ("Slides up") — horizontally centered, translucent
-   so it floats over content without obscuring it. Overrides the
-   earlier corner-anchored rules via cascade order.
+   SCROLL-TO-TOP: a small round button stacked above the "Ask my research"
+   button, so it never covers the text it floats over (its label stays
+   available to screen readers)
    ================================================================ */
 .scroll-top-btn{
-  position:fixed;
-  left:50%;
-  right:auto;
-  bottom:28px;
-  transform:translate(-50%, 20px);
-  overflow:hidden;
-  opacity:0;
-  pointer-events:none;
-  backdrop-filter:blur(var(--blur-soft));
-  -webkit-backdrop-filter:blur(var(--blur-soft));
-  box-shadow:0 8px 24px rgba(0,0,0,.30);
-  transition:opacity .35s ease, transform .35s ease, filter .2s ease, box-shadow .25s ease;
+  position:fixed;right:18px;bottom:80px;z-index:60;
+  width:44px;height:44px;padding:0;border:none;border-radius:var(--radius-pill);
+  display:inline-flex;align-items:center;justify-content:center;
+  font:700 1.1rem/1 var(--font-body);color:var(--on-accent);
+  background:linear-gradient(135deg,var(--accent),var(--accent-strong));
+  box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;
+  opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .3s ease, transform .3s ease, filter .2s ease;
 }
-.scroll-top-btn.show{
-  opacity:.55;                 /* slightly transparent at rest */
-  transform:translate(-50%, 0);
-  pointer-events:auto;
-}
-.scroll-top-btn:hover{
-  opacity:.95;                 /* becomes solid on hover */
-  filter:brightness(1.05);
-  transform:translate(-50%, -2px);
-}
-.scroll-top-btn:active{transform:translate(-50%, 0)}
-
-@media (max-width:520px){
-  .scroll-top-btn{left:50%;right:auto;bottom:18px}
+.scroll-top-btn.show{opacity:.85;transform:translateY(0);pointer-events:auto}
+.scroll-top-btn:hover,.scroll-top-btn:focus-visible{opacity:1;filter:brightness(1.06);transform:translateY(-2px)}
+body:has(.askc.is-open) .scroll-top-btn{display:none}
+@media (max-width:760px){
+  .scroll-top-btn{right:16px;bottom:74px}
 }
 @media (prefers-reduced-motion: reduce){
   .scroll-top-btn{transition:opacity .2s ease}
-  .scroll-top-btn.show,
-  .scroll-top-btn:hover,
-  .scroll-top-btn:active{transform:translate(-50%, 0)}
+  .scroll-top-btn.show,.scroll-top-btn:hover{transform:none}
 }
 
 /* ================================================================

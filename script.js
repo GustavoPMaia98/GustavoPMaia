@@ -470,7 +470,7 @@
     btn.type = "button";
     btn.className = "scroll-top-btn";
     btn.setAttribute("aria-label", "Scroll back to top");
-    btn.innerHTML = '<span data-pt="Voltar ao topo">Back to top</span><span aria-hidden="true">&uarr;</span>';
+    btn.innerHTML = '<span class="sr-only" data-pt="Voltar ao topo">Back to top</span><span aria-hidden="true">&uarr;</span>';
     btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" }));
     document.body.appendChild(btn);
 
@@ -2507,6 +2507,24 @@
       new MutationObserver(sync).observe(pill, { attributes: true, attributeFilter: ["aria-pressed"] });
       sync();
       links.appendChild(item);
+    }
+    // desktop: the same switch as a checkable item at the end of the "More" menu
+    const moreMenu = document.getElementById("navMoreMenu");
+    if (pill && moreMenu && !moreMenu.querySelector(".nav-more-auto")) {
+      const it = document.createElement("button");
+      it.type = "button";
+      it.className = "nav-more-auto";
+      it.setAttribute("role", "menuitemcheckbox");
+      it.innerHTML = '<i data-lucide="mouse-pointer-2"></i><span data-pt="Deslocação automática">Auto-scroll</span>' +
+                     '<span class="tool-pill-state" aria-hidden="true"></span>';
+      const syncMore = () => { const on = pill.getAttribute("aria-pressed") === "true";
+                               it.querySelector(".tool-pill-state").textContent = on ? "On" : "Off";
+                               it.setAttribute("aria-checked", on ? "true" : "false"); };
+      it.addEventListener("click", e => { e.stopPropagation(); pill.click(); syncMore(); });
+      new MutationObserver(syncMore).observe(pill, { attributes: true, attributeFilter: ["aria-pressed"] });
+      syncMore();
+      moreMenu.appendChild(it);
+      if (window.lucide && lucide.createIcons) try { lucide.createIcons(); } catch (e) {}
     }
   }
 

@@ -335,14 +335,19 @@ html[data-theme="light"] .tech-pager button{ background:rgba(15,23,42,.18); }
   box-shadow:var(--shadow-panel);
 }
 .nav-more-menu[hidden]{ display:none; }
-.nav-more-menu a{
+.nav-more-menu a, .nav-more-auto{
   display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:var(--radius-sm);
   color:var(--text); font-weight:600; font-size:var(--text-sm); white-space:nowrap;
 }
-.nav-more-menu a svg, .nav-more-menu a i{ width:16px; height:16px; color:var(--accent); flex:none; }
-.nav-more-menu a:hover, .nav-more-menu a:focus-visible{ background:rgba(125,211,252,.1); text-decoration:none; outline:none; }
-/* medium desktops: icons only (labels stay available to screen readers) */
-@media (min-width:821px) and (max-width:1299px){
+.nav-more-menu a svg, .nav-more-menu a i, .nav-more-auto svg{ width:16px; height:16px; color:var(--accent); flex:none; }
+.nav-more-menu a:hover, .nav-more-menu a:focus-visible, .nav-more-auto:hover, .nav-more-auto:focus-visible{ background:rgba(125,211,252,.1); text-decoration:none; outline:none; }
+/* Auto-scroll lives in the "More" menu (a checkable item), so the bar keeps room for words */
+#autoScrollToggle, .nav-tools > .nav-sep{ display:none; }
+.nav-more-auto{ grid-column:1 / -1; width:100%; font:inherit; text-align:left; cursor:pointer; background:none; border:0; border-top:1px solid var(--border); margin-top:4px; }
+.nav-more-auto .tool-pill-state{ margin-left:auto; }
+.nav-more-auto[aria-checked="true"] .tool-pill-state{ background:var(--accent); color:var(--on-accent); }
+/* narrow desktops: icons only (labels stay available to screen readers); from 1050 px the words show */
+@media (min-width:821px) and (max-width:1049px){
   .nav-sec-main{ padding:0; width:36px; }
   .nav-sec-main .nav-sec-label{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .nav-sec-main::after{ display:block; }
@@ -523,9 +528,6 @@ html[data-theme="light"] .hl-modal-backdrop{ background:rgba(15,23,42,.45); }
   /* hero: one card instead of a card inside a padded frame */
   .hero{ padding:0; background:none; }
   .hero-card{ padding:20px 16px; }
-  /* research areas as wrapping chips, not four full-width bars */
-  .hero-tags{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
-  .hero-tags span{ padding:7px 14px; font-size:.86rem; }
   /* affiliations: three logos side by side with their names underneath */
   .affiliations{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
   .affiliations a{ flex-direction:column; padding:12px 4px; gap:8px; }
