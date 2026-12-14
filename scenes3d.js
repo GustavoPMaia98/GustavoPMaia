@@ -16,10 +16,9 @@ const root = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const small = () => innerWidth < 700;
 const light = () => root.getAttribute("data-theme") === "light";
-function hasWebGL() {
-  try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }
-  catch (e) { return false; }
-}
+// WebGL support is known by trying to create the renderer (a separate test canvas would
+// cost an extra WebGL context on every visit)
+const hasWebGL = () => !!window.WebGLRenderingContext;
 const onThemeChange = fn => new MutationObserver(fn).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
 /* =========================================================================
@@ -812,7 +811,16 @@ async function startGlobe(el, data) {
 }
 
 /* ---- start-up ---------------------------------------------------------- */
-startSpace().catch(() => { root.classList.remove("has-space3d", "space-pending"); window.dispatchEvent(new Event("site:starfield")); });
+// Phones and low-power devices ("space-lite", set in index.html) keep the 2D star field: the 3D
+// sky costs seconds of processor time there. Elsewhere it starts once the page has loaded and the
+// browser is idle, so it never delays the first paint.
+const noSpace = () => { root.classList.remove("has-space3d", "space-pending"); window.dispatchEvent(new Event("site:starfield")); };
+if (root.classList.contains("space-lite")) noSpace();
+else {
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 200));
+  const go = () => idle(() => startSpace().catch(noSpace), { timeout: 2500 });
+  document.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
+}
 
 function whenGlobeNear(data) {
   const el = document.getElementById("presoMap");

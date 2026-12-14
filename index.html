@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Security: only this site, GoatCounter and Google Fonts may run code or load styles here.
        After editing an inline script, run: python tools/check_site.py --fix -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://gc.zgo.at 'sha256-X64gS0mYqZ18iBIS5VZA59EEXWUwyTH87Lq2gTmHD/A=' 'sha256-956mGPWQWaNU33OmkFo2aqSC5CbaZBr1nUH7GH8V8Yo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://gustavopmaia.goatcounter.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://gc.zgo.at 'sha256-bykpB+8QnMAdVQs0RM32FMN7DJGvKxIawSSKrkIgIJM=' 'sha256-KiAlX6lZZ1hoKsJ2uxtIXEAneyLIPuVKhktDJxm7Fao='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://gustavopmaia.goatcounter.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ============ PRIMARY / SEO ============ -->
@@ -51,8 +51,10 @@
 
   <!-- Apply saved/system theme before CSS to avoid a flash -->
   <script>(function(){try{var t='dark';document.documentElement.setAttribute('data-theme',t);
-  /* dark theme: start on the deep-space colour so the old background never flashes before the 3D universe (scenes3d.js) is ready */
-  if(t!=='light')document.documentElement.classList.add('space-pending');}catch(e){}
+  /* Phones, data-saver and low-power devices keep the light 2D star field (script.js); elsewhere the page
+     starts on the deep-space colour so nothing flashes before the 3D universe (scenes3d.js) is ready */
+  var n=navigator,c=n.connection||{},lite=innerWidth<700||c.saveData||(n.hardwareConcurrency||8)<=4||(n.deviceMemory||8)<=4;
+  document.documentElement.classList.add(lite?'space-lite':'space-pending');}catch(e){}
   /* Broken picture fallbacks (replaces inline onerror="", which the security policy blocks) */
   document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;
     if(i.closest('.at-avatar')){i.style.display='none';}
@@ -315,6 +317,9 @@
       <p>Contact: gustavopinho.maia (at) mnhn.fr ·
       <a href="https://orcid.org/0000-0001-5314-8816">ORCID 0000-0001-5314-8816</a> ·
       <a href="https://scholar.google.com/citations?user=TTVIFykAAAAJ&amp;hl=pt-PT">Google Scholar</a></p>
+      <p><strong>Full CV (PDF)</strong>, with education, experience, presentations, awards and funding:
+      <a href="cv.pdf">English</a> · <a href="cv-pt.pdf">Português</a> · <a href="cv-fr.pdf">Français</a> ·
+      <a href="cv-ja.pdf">日本語</a>. It is rebuilt every night from the same data as this page.</p>
       <h3>Selected publications</h3>
       <ul>
         <li><a href="https://doi.org/10.1016/j.epsl.2026.120237">Effect of asteroid gardening on the exogenous delivery of extraterrestrial organic matter</a>: <em>Earth and Planetary Science Letters</em>, 2026.</li>
@@ -359,7 +364,7 @@
 
   <!-- Libraries -->
   <!-- Lucide icons, pinned and self-hosted (was unpkg "@latest") -->
-  <script src="vendor/lucide-1.48.0.min.js"></script>
+  <script src="vendor/lucide-icons.js"></script>
   <!-- Builds News and the Academic Tree from data/news.json and data/tree.json -->
   <script src="render.js"></script>
   <!-- Academic tree & collaborations network (from data/tree.json and data/publications.json) -->
@@ -391,6 +396,8 @@
       const data = {}; dataNames.forEach((n, i) => { data[n] = datasets[i]; });
       let html = results.join('');
       if (window.SiteRender) html = SiteRender.fill(html, data);
+      // every section is below the first screen: their pictures load as they come near
+      html = html.replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
       c.insertAdjacentHTML('beforeend', html);
       if (window.Hub) Hub.render(data);
       if (window.SiteApp && SiteApp.init) SiteApp.init();

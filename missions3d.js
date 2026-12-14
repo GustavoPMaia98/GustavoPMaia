@@ -100,9 +100,10 @@ if (stage && !stage.__wired) {
     renderFilters(); renderTabs(); renderCard();
     let THREE;
     try { THREE = await import("./vendor/three-0.160.0.module.min.js"); } catch (e) { stage.classList.add("ms-noweb"); return; }
-    const gl = (() => { try { return !!(document.createElement("canvas").getContext("webgl2")); } catch (e) { return false; } })();
-    if (!gl) { stage.classList.add("ms-noweb"); return; }
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
+    if (!window.WebGLRenderingContext) { stage.classList.add("ms-noweb"); return; }
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" }); }
+    catch (e) { stage.classList.add("ms-noweb"); return; }
     renderer.setPixelRatio(Math.min(1.25, devicePixelRatio || 1));   // light on the graphics card
     const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, 0.05, 200);
     const light = () => root.getAttribute("data-theme") === "light";
