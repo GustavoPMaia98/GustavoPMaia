@@ -107,46 +107,53 @@
     }
     mates.forEach((c, i) => { c.id = nodes.length; c.alt = (below.length + i) % 3; nodes.push(c); links.push({ a: c, b: me, kind: "mate" }); });
     nodes.filter(n => n.tree && n.co && !n.self).forEach(n => { if (n.parent !== me) links.push({ a: n, b: me, kind: "co" }); });
-    // angles: every leaf gets a slice of the circle (co-authors a slightly smaller one);
-    // a mentor sits in the middle of the people it trained
-    const leaves = n => n.kids.length ? n.kids.reduce((s, k) => s + leaves(k), 0) : 1;
-    const total = me.kids.reduce((s, k) => s + leaves(k), 0) + (below.length + mates.length) * 0.9;
-    let at = -Math.PI / 2 - (me.kids.reduce((s, k) => s + leaves(k), 0) / total) * Math.PI;   // the lineage around the top
-    const span = Math.PI * 2 / total;
-    function angle(n) {
-      if (!n.kids.length) { n.ang = at + span / 2; at += span; return n.ang; }
-      const as = n.kids.map(angle); n.ang = (as[0] + as[as.length - 1]) / 2; return n.ang;
-    }
-    me.kids.forEach(angle);
-    below.concat(mates).forEach(c => { c.ang = at + span * 0.45; at += span * 0.9; });
     // the PhD and postdoc advisors of my co-authors and colleagues ("mentors" on them in
     // data/tree.json), further out in their part of the circle; an advisor who is already
     // in the tree (e.g. one of my own supervisors) keeps their place and gets a line
-    const ADV = [[440, 525], [610, 610], [695, 695], [775, 775], [850, 850]];   // two rings for the first generation so they stay near their students
-    let advN = 0;
-    function advise(child, depth) {
-      const ms = ((child.n && child.n.mentors) || []).filter(m => m && m.name && !m.hidden);
-      ms.forEach((m, i) => {
+    function advise(child) {
+      ((child.n && child.n.mentors) || []).filter(m => m && m.name && !m.hidden).forEach(m => {
         const k = keyOf(m.name);
         if (seen.has(k)) { const at = seen.get(k); if (at.students) at.students.push(child); links.push({ a: at, b: child, kind: "mentor", cross: true }); return; }
-        const node = { id: nodes.length, n: m, name: m.name, key: k, gen: child.gen + 1, parent: child, kids: [], adv: true, students: [child],
-          ang: child.ang + (i - (ms.length - 1) / 2) * 0.05, rFix: ADV[Math.min(depth, ADV.length - 1)][advN++ % 2] };
+        const node = { id: nodes.length, n: m, name: m.name, key: k, gen: child.gen + 1, parent: child, kids: [], adv: true, students: [child] };
         seen.set(k, node); nodes.push(node); child.kids.push(node);
         links.push({ a: node, b: child, kind: "mentor" });
-        advise(node, depth + 1);
+        advise(node);
       });
     }
-    below.concat(mates).forEach(c => advise(c, 0));
+    const outerFirst = below.concat(mates);
+    outerFirst.forEach(c => advise(c));
+    // angles: the whole circle is shared out by size, so every branch (my lineage, each
+    // co-author or colleague with the advisors behind them) gets a slice as wide as the
+    // number of people at its tips; a person sits in the middle of the people behind them.
+    // A lone co-author needs a little less room than a branch tip.
+    const tipW = n => (n.co || n.mate) && !n.tree && !n.adv ? 0.9 : 1;
+    const weight = n => n.kids.length ? n.kids.reduce((s, k) => s + weight(k), 0) : tipW(n);
+    const firsts = me.kids.concat(outerFirst);
+    const total = firsts.reduce((s, n) => s + weight(n), 0);
+    const span = Math.PI * 2 / total;
+    let at = -Math.PI / 2 - (me.kids.reduce((s, k) => s + weight(k), 0) / 2) * span;   // the lineage around the top
+    function angle(n) {
+      if (!n.kids.length) { const w = weight(n) * span; n.ang = at + w / 2; at += w; return n.ang; }
+      const as = n.kids.map(angle); n.ang = (as[0] + as[as.length - 1]) / 2; return n.ang;
+    }
+    firsts.forEach(angle);
     // an advisor shared by several of them sits in the middle of their students
     const shift = (n, d) => { n.ang += d; n.kids.forEach(k => shift(k, d)); };
     nodes.filter(n => n.adv && n.students.length > 1).forEach(n => shift(n, n.students.reduce((s, c) => s + c.ang, 0) / n.students.length - n.ang));
+    // rings: my lineage by generation; lone co-authors and colleagues alternate between three
+    // inner rings so their circles don't touch; those with advisors stay on the first of them
+    // and their advisors go out ring by ring like my own lineage
     const RING = [0, 175, 300, 410, 510, 600, 680];
     const ringOf = g => RING[Math.min(g, RING.length - 1)] + Math.max(0, g - RING.length + 1) * 80;
-    const outer = ringOf(maxGen) + 30, C = outer + 120;   // room for the names on the outer ring
-    nodes.forEach(n => {
-      const r = n.self ? 0 : n.rFix ? n.rFix : (n.tree ? ringOf(n.gen) : [190, 270, 350][n.alt || 0]);
-      n.r0 = r; n.x = C + Math.cos(n.ang || 0) * r; n.y = C + Math.sin(n.ang || 0) * r;
-    });
+    const STAG = [190, 270, 350];
+    let lone = 0;
+    outerFirst.forEach(c => { c.rFix = c.kids.length ? 230 : STAG[lone++ % 3]; });
+    const outR = n => { n.kids.forEach(k => { if (k.adv) { k.rFix = n.rFix + (n === me ? 0 : 115); outR(k); } }); };
+    outerFirst.forEach(outR);
+    let maxR = ringOf(maxGen);
+    nodes.forEach(n => { const r = n.self ? 0 : n.tree ? ringOf(n.gen) : n.rFix; n.r0 = r; if (r > maxR) maxR = r; });
+    const outer = maxR + 30, C = outer + 120;   // room for the names on the outer ring
+    nodes.forEach(n => { n.x = C + Math.cos(n.ang || 0) * n.r0; n.y = C + Math.sin(n.ang || 0) * n.r0; });
 
     // ---- drawing
     const R = n => (n.self || (n.n && n.n.phd)) ? 36 : 23;   // me and my PhD supervisors are drawn larger
