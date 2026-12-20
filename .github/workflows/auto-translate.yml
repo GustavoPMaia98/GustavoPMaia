@@ -1,0 +1,51 @@
+# Fills in Portuguese, French and Japanese for any English text that has no
+# translation yet, using DeepL (tools/auto_translate.py). Hand-written
+# translations are never changed; machine translations are listed in
+# i18n/machine-translated.json so they can be checked.
+#
+# Needs a DeepL API key (the free plan is enough) saved as the repository
+# secret DEEPL_API_KEY: Settings -> Secrets and variables -> Actions.
+# Without it the workflow does nothing.
+name: Translate new text
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "sections/**"
+      - "index.html"
+      - "script.js"
+  # text added by the other workflows (news, tree, nightly data) is pushed with
+  # the workflow token, which does not start this workflow, so also run nightly
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Translate missing text
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: python tools/auto_translate.py
+      - name: Check the site still builds
+        run: python tools/check_site.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python tools/git_publish.py --branch main --message "Add machine translations for new text" --paths data i18n
