@@ -17,7 +17,10 @@ if (stage && !stage.__wired) {
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lang = SiteRender.lang;
-  const tx = v => (v && typeof v === "object" ? (v[lang()] || v.en) : v) || "";
+  // French and Japanese can also come from the site dictionary (i18n/translations.js),
+  // keyed by the English text, which is where machine translations are added
+  const fromTR = en => { const l = lang(), d = window.TR && window.TR[l]; return (d && en && d[String(en).replace(/\s+/g, " ").trim()]) || ""; };
+  const tx = v => (v && typeof v === "object" ? (v[lang()] || fromTR(v.en) || v.en) : v) || "";
   const esc = SiteRender.escStrict;
   const NAMES = { Mercury: { fr: "Mercure", ja: "水星" }, Venus: { fr: "Vénus", ja: "金星" }, Earth: { fr: "Terre", ja: "地球" }, Mars: { fr: "Mars", ja: "火星" }, Jupiter: { fr: "Jupiter", ja: "木星" }, Sun: { pt: "Sol", fr: "Soleil", ja: "太陽" } };
   const pname = n => (n.en && NAMES[n.en] && NAMES[n.en][lang()]) || tx(n);
