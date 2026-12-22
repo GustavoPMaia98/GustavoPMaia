@@ -186,7 +186,7 @@
       const mo = MONTHS.indexOf((when.match(/[a-z]{3,}/i) || [""])[0].slice(0, 3).toLowerCase()) + 1;
       const k = (PATH_KIND[section] || PATH_KIND.experience)(it, { en: parts, pt: ptParts.length === parts.length ? ptParts : parts });
       // the place / organisation line: the details without the date (and without the kind, when the kind is one of them)
-      const keep = (q, j) => j !== (/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}[\s–-])/i.test(when) ? i : -1) && j !== k.drop;
+      const keep = (q, j) => j !== (/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}[\s–-])|^(19|20)\d{2}\s*[–-]\s*(present|presente|(19|20)\d{2})$/i.test(when) ? i : -1) && j !== k.drop;
       const rest = t => { const q = String(t || "").split(/\s+·\s+/); return (q.length === parts.length ? q.filter(keep) : []).join(" · "); };
       return { it, y, sort: y * 100 + mo, kind: k.kind, org: { en: rest(it.meta.en), pt: rest(it.meta.pt) } };
     }).sort((a, b) => a.sort - b.sort);

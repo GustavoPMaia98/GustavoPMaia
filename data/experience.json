@@ -15,10 +15,30 @@
         "pt": "Investigação"
       },
       "meta": {
-        "en": "2023 – Present · IMPMC (MNHN, Sorbonne Université), France · NASA Goddard Space Flight Center, USA",
-        "pt": "2023 – presente · IMPMC (MNHN, Sorbonne Université), França · NASA Goddard Space Flight Center, EUA"
+        "en": "2023 – Present · MNHN · IMPMC, France",
+        "pt": "2023 – presente · MNHN · IMPMC, França"
       },
-      "details": "<p data-pt=\"Colaboração desde o início do meu doutoramento sobre a mecanoquímica de compostos orgânicos em materiais extraterrestres, com Laurent Remusat (IMPMC) e o Astrobiology Analytical Laboratory do NASA Goddard. Inclui as minhas estadias de investigação no NASA Goddard (nov.–dez. 2024) e no IMPMC (desde jan. 2025).\">Collaboration since the start of my PhD on the mechanochemistry of organic compounds in extraterrestrial materials, with Laurent Remusat (IMPMC) and the Astrobiology Analytical Laboratory at NASA Goddard. It includes my research visits to NASA Goddard (Nov–Dec 2024) and IMPMC (since Jan 2025).</p>"
+      "details": "<p data-pt=\"Colaboração desde o início do meu doutoramento sobre a mecanoquímica de compostos orgânicos em materiais extraterrestres, com Laurent Remusat (IMPMC). Inclui a minha estadia de investigação no IMPMC (desde jan. 2025).\">Collaboration since the start of my PhD on the mechanochemistry of organic compounds in extraterrestrial materials, with Laurent Remusat (IMPMC). It includes my research visit to IMPMC (since Jan 2025).</p>"
+    },
+    {
+      "logo": {
+        "src": "images/logos/nasa.png",
+        "alt": "",
+        "class": "org-logo"
+      },
+      "title": {
+        "en": "Research Collaboration",
+        "pt": "Colaboração de Investigação"
+      },
+      "kind": {
+        "en": "Research",
+        "pt": "Investigação"
+      },
+      "meta": {
+        "en": "2023 – Present · NASA Goddard Space Flight Center, USA",
+        "pt": "2023 – presente · NASA Goddard Space Flight Center, EUA"
+      },
+      "details": "<p data-pt=\"Colaboração desde o início do meu doutoramento sobre a mecanoquímica de compostos orgânicos em materiais extraterrestres, com o Astrobiology Analytical Laboratory do NASA Goddard. Inclui a minha estadia de investigação no NASA Goddard (nov.–dez. 2024).\">Collaboration since the start of my PhD on the mechanochemistry of organic compounds in extraterrestrial materials, with the Astrobiology Analytical Laboratory at NASA Goddard. It includes my research visit to NASA Goddard (Nov–Dec 2024).</p>"
     },
     {
       "logo": {
